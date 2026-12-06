@@ -14,6 +14,7 @@ test data. Keep changes small, data-focused, and easy to verify.
 ## Tooling and CI
 
 - CI must run every tool the `dev` extra declares. A tool that is declared but never invoked by `.github/workflows/tests.yml` is either wired into the workflow or dropped from the extra.
+- The wheel ships only the `faker_ai` package and its `.dist-info`. `[tool.setuptools.packages.find]` names the package (`include = ["faker_ai", "faker_ai.*"]`): a bare `where = ["."]` also installs `tests/` as a top-level package in site-packages, where it overwrites the files of any other provider installed alongside. The `package` job in `.github/workflows/tests.yml` builds the distributions, runs `twine check`, and fails if the wheel holds anything else. The license is a PEP 639 expression (`license = "MIT"` plus `license-files`), so no `License ::` classifier.
 
 ## Repository and Package Renames
 

@@ -28,7 +28,7 @@ files.
 
 ## Running the checks
 
-CI runs exactly these four commands, and `.pre-commit-config.yaml` runs the same lint and
+CI runs these four commands, and `.pre-commit-config.yaml` runs the same lint and
 type-check arguments, so a clean local run is a clean CI run:
 
 ```bash
@@ -37,6 +37,12 @@ python -m ruff check .
 python -m ruff format --check .
 python -m mypy --ignore-missing-imports --no-strict-optional .
 ```
+
+CI's `package` job also builds the sdist and wheel, runs `twine check`, and fails if the
+wheel holds anything besides the `faker_ai` package and its metadata. Keep
+`[tool.setuptools.packages.find]` limited to `faker_ai`: a test or script directory that
+lands in the wheel is installed as a top-level package and clobbers other providers'
+files.
 
 `python -m ruff check . --fix` and `python -m ruff format .` apply the fixes. Run them from
 the repository root: the linter covers `demo.ipynb` as well as the package sources, and the
