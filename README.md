@@ -2,7 +2,7 @@
 
 Faker provider for generating AI/ML-related fake data with **correlated relationships** between models, companies, architectures, and capabilities.
 
-> **Model Data Updated:** mid-October 2026 — 295 models from 32 vendors (includes Claude Haiku 5.5, GPT-6.1 Sol, Gemini 4 Argon, Muse Spark Open, Grok Voice 3.0, GLM-5.3-Flash, Cohere Embed v5, FLUX 3 Image Klein, MAI-Transcribe-2, Seedance 2.5, and more)
+> **Model Data Updated:** early December 2026 — 351 models from 32 vendors (includes Claude Fable 5.2, GPT-6.2 Sol, Gemini 4 Neon, Qwen4-Max, Mistral Large 4, Kimi K3.1 Pro, GLM-5.4, Hy4, MAI-Code-2, FLUX 3.1 Image, Kling 4.0, and more)
 
 ## Installation
 

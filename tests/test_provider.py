@@ -171,7 +171,7 @@ class TestCorrelationMethods:
     def test_new_vendor_moonshot_ai(self, faker):
         assert faker.ai_company_for_model("Kimi K2.6") == "Moonshot AI"
         assert faker.ai_company_for_model("Kimi K3") == "Moonshot AI"
-        assert faker.ai_model_for_company("Moonshot AI") in {"Kimi K2.6", "Kimi K3"}
+        assert faker.ai_model_for_company("Moonshot AI") in {"Kimi K2.6", "Kimi K3", "Kimi K3.1 Pro"}
 
     def test_catalog_keeps_verified_legacy_models(self, faker):
         from faker_ai.model_correlations import MODEL_CORRELATIONS
@@ -308,7 +308,7 @@ class TestCorrelationMethods:
         assert faker.ai_parameters_for_model("Qwen3.8-2.4T-A95B") == "2.4T total / 95B active"
         assert faker.ai_parameters_for_model("Qwen3.8-27B") == "27B"
         # Moonshot's model list published the count after the release.
-        assert faker.ai_parameters_for_model("Kimi K3") == "2.8T"
+        assert faker.ai_parameters_for_model("Kimi K3") == "2.8T total / 104B active"
 
     def test_catalog_includes_the_october_2026_refresh(self, faker):
         """Pin the models added in the October 2026 refresh.
@@ -398,6 +398,96 @@ class TestCorrelationMethods:
             "Gemini 3 Pro Image",
         }
         assert refreshed_models.issubset(MODEL_CORRELATIONS)
+
+    def test_catalog_includes_the_december_2026_refresh(self, faker):
+        """Pin the models added in the December 2026 refresh.
+
+        Each name appears verbatim on the vendor's own model page, changelog,
+        release notes, launch post or model card, which also dates the
+        release. Previews, aliases, snapshots and speed variants of models
+        already listed were left out.
+        """
+        from faker_ai.model_correlations import MODEL_CORRELATIONS
+
+        refreshed_models = {
+            # Anthropic — platform.claude.com release notes
+            "Claude Fable 5.2",
+            "Claude Mythos 5.2",
+            # OpenAI — developers.openai.com changelog
+            "GPT-6.1 Terra",
+            "GPT-6.2 Astra",
+            "GPT-6.2 Sol",
+            "GPT-6 Cyber",
+            "GPT-6 Rosalind",
+            "GPT Image 2.6 Sunburst",
+            "GPT Image 2.6 Flare",
+            "GPT Live 1.1",
+            # Google DeepMind — Gemini API changelog, Gemma releases, model cards
+            "Gemini 4 Carbon",
+            "Gemini 4 Hydrogen",
+            "Gemini 4 Neon",
+            "Gemini Decision 1",
+            "Gemini 4 Live",
+            "Gemini 4 Live Translate",
+            "Gemini Omni 1.2 Flash",
+            "Genie 4",
+            "CellGemma",
+            "MedGemma 2 26B",
+            "MedGemma 2 4B",
+            # Alibaba Cloud — Model Studio "newly released models"
+            "Qwen4-Max",
+            "Qwen4-35B-A3B",
+            "Qwen-Audio-3.1-TTS-Flash",
+            "Qwen-Audio-3.1-TTS-Plus",
+            "Qwen-Audio-3.1-TTS-Next",
+            "Qwen-Audio-3.1-Realtime-Flash",
+            "Qwen-Audio-3.1-Live",
+            # Zhipu AI — docs.z.ai
+            "GLM-5.4",
+            # Moonshot AI — platform.kimi.ai docs + model card
+            "Kimi K3.1 Pro",
+            # Cohere — docs.cohere.com changelog
+            "Cohere Rerank 5 Pro",
+            "Cohere Rerank 5 Fast",
+            # ElevenLabs — elevenlabs.io/docs changelog
+            "Scribe v3",
+            "Scribe v3 Live",
+            "Scribe v3 Live Medical",
+            "SFX v3",
+            # Meta AI — research.meta.ai
+            "Muse Ember",
+            # Microsoft — microsoft.ai news
+            "MAI-Code-2",
+            "MAI-Code-2-Flash",
+            "MAI-Transcribe-2.5",
+            # Black Forest Labs — docs.bfl.ai release notes
+            "FLUX 3.1 Image",
+            # ByteDance — seed.bytedance.com launch posts
+            "Seedream 5.5",
+            "Seed Audio 1.5",
+            # Kuaishou — klingai.com user guides
+            "Kling 4.0",
+            "Kling Image 4.0",
+            # Ideogram — ideogram.ai
+            "Ideogram 4.6",
+            # Pika Labs — pika.art blog
+            "Pika H3 Flex",
+            # Perplexity — docs.perplexity.ai changelog
+            "pplx-decider-v1.3",
+            "pplx-decider-flash-v1.3",
+            "pplx-embed-v2-context-9b",
+            "pplx-embed-v2-context-0.6b",
+            # Mistral AI — docs model catalogue + news
+            "Mistral Large 4",
+            "Mistral Multimodal Embed",
+            # Baidu — ernie.baidu.com release page + model card
+            "ERNIE 5.5 Flash Base",
+            # Tencent — Tencent Hy model cards
+            "Hy4",
+            "Hy4 flash",
+        }
+        assert refreshed_models.issubset(MODEL_CORRELATIONS)
+        assert len(refreshed_models) == 56
         for name in refreshed_models:
             assert MODEL_CORRELATIONS[name]["release_year"] == 2026, name
 
@@ -454,8 +544,6 @@ class TestCorrelationMethods:
             "Sora 3",
             "Llama 4 Behemoth",
             "Llama 5",
-            # A Public Preview since 2026-10-06, not generally available.
-            "Mistral Large 4",
             "DeepSeek-R2",
             "Veo 4",
             "Imagen 5",
@@ -470,10 +558,12 @@ class TestCorrelationMethods:
             "FLUX.3",
             "Ideogram 5",
             "Pika 3.0",
-            # Announced, not released, as of mid-October 2026.
-            "Kling 4.0",
             # "Kimi K3" and "Eleven v4" left this list when their vendors
             # shipped them; both are pinned in the late-September refresh.
+            # "Mistral Large 4" (generally available since its October weights
+            # release) and "Kling 4.0" (released 2026-11-04) left it the same
+            # way; both are pinned in the December refresh. Qwen4 shipped as
+            # Qwen4-Max and Qwen4-35B-A3B, so the bare name stays excluded.
         }
         assert MODEL_CORRELATIONS.keys().isdisjoint(unverified_models)
 
