@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,12 +8,12 @@ version = "2.7.0"
 description = "Generate realistic AI/ML test data: 180+ models, 30+ companies, 20+ frameworks, 30+ datasets, architectures, tasks, and parameters"
 readme = "README.md"
 authors = [{name = "Rodrigo Nogueira", email = "rodrigo.b.nogueira@gmail.com"}]
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 keywords = ["faker", "ai", "ml", "machine-learning", "fake-data", "testing"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -41,6 +41,7 @@ Documentation = "https://github.com/rodrigobnogueira/faker-ai-provider#readme"
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["faker_ai", "faker_ai.*"]
 
 [tool.ruff]
 line-length = 200
