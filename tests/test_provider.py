@@ -506,6 +506,72 @@ class TestCorrelationMethods:
         assert faker.ai_parameters_for_model("Claude Haiku 5.5") == "undisclosed"
         assert faker.ai_parameters_for_model("Gemini 4 Argon") == "undisclosed"
 
+    def test_catalog_includes_the_late_december_2026_refresh(self, faker):
+        """Pin the models released between the early December refresh and 2026-12-24.
+
+        Each name appears verbatim on the vendor's own changelog, launch post,
+        documentation or model card, except that OpenAI hyphenates
+        "GPT-Live-1.2" and ByteDance prefixes "Dreamina-Seedance-2.6"; the
+        catalogue keeps the form its siblings use. Previews, dated snapshots
+        and speed variants were left out.
+        """
+        from faker_ai.model_correlations import MODEL_CORRELATIONS
+
+        refreshed_models = {
+            # Anthropic — platform.claude.com model pages
+            "Claude Opus 5.6",
+            "Claude Sonnet 5.6",
+            # OpenAI — developers.openai.com changelog
+            "GPT-6.3 Astra",
+            "GPT-6.2 Cyber",
+            "GPT Live 1.2",
+            # Google DeepMind — Gemini API changelog, Gemma releases
+            "Gemini Helium",
+            "Gemini Decision 2",
+            "Gemini Live 1",
+            "Gemini Live Duplex 1",
+            "Gemini Transcribe 1",
+            "Gemini Transcribe Live 1",
+            "Gemini Nano Banana 3",
+            "Lyria 4",
+            "EmbeddingGemma for Biomedicine",
+            # Meta AI — research.meta.ai launch posts
+            "Muse Ember 1.1",
+            "Muse Glimmer 1.5",
+            "Muse Realtime Voice",
+            "Muse Image 2",
+            "Muse Video 2",
+            # Alibaba Cloud — Model Studio "newly released models"
+            "HappyWan",
+            "Qwen-Audio-3.1-Understanding",
+            # Cohere — docs.cohere.com changelog
+            "Cohere Transcribe 2",
+            "Cohere Transcribe 2 Nano",
+            "Cohere Parse 5.1",
+            # Perplexity — docs.perplexity.ai changelog
+            "Perplexity Hydra 1 Flash",
+            "Guardian 1 Decider",
+            # Black Forest Labs — docs.bfl.ai release notes
+            "FLUX 3.1 Video",
+            # ElevenLabs — elevenlabs.io/docs changelog
+            "Voice Changer v2",
+            "Voice Design v4",
+            "Dubbing v2.5",
+            "Eleven Lipsync",
+            # ByteDance — docs.byteplus.com ModelArk
+            "Seedance 2.6",
+            # Tencent — Tencent Hy model card
+            "Hy4.1 flash",
+        }
+        assert refreshed_models.issubset(MODEL_CORRELATIONS)
+        assert len(refreshed_models) == 33
+        for name in refreshed_models:
+            assert MODEL_CORRELATIONS[name]["release_year"] == 2026, name
+
+        assert faker.ai_parameters_for_model("Hy4.1 flash") == "220B total / 12B active"
+        assert faker.ai_parameters_for_model("Muse Glimmer 1.5") == "30B"
+        assert faker.ai_parameters_for_model("Cohere Transcribe 2 Nano") == "450M"
+
     def test_catalog_vocabularies_stay_closed(self, faker):
         """New entries must reuse the established vocabularies.
 
