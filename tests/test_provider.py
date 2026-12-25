@@ -572,6 +572,98 @@ class TestCorrelationMethods:
         assert faker.ai_parameters_for_model("Muse Glimmer 1.5") == "30B"
         assert faker.ai_parameters_for_model("Cohere Transcribe 2 Nano") == "450M"
 
+    def test_catalog_includes_the_vendors_added_in_december_2026(self, faker):
+        """Five vendors joined the catalogue with models checked on their own pages."""
+        from faker_ai.model_correlations import MODEL_CORRELATIONS
+
+        added_vendors = {
+            "Amazon": {
+                "Amazon Nova Multimodal Embeddings",
+                "Amazon Nova 2 Sonic",
+                "Amazon Nova Lite",
+                "Amazon Nova Canvas",
+                "Amazon Nova Micro",
+                "Amazon Nova Reel",
+                "Amazon Nova Sonic",
+                "Amazon Nova Pro",
+                "Amazon Nova 2.5 Sonic",
+                "Amazon Nova 2 Lite",
+                "Amazon Nova Premier",
+            },
+            "MiniMax": {
+                "MiniMax Speech 2.8",
+                "MiniMax Music 2.6",
+                "MiniMax Speech 2.6",
+                "MiniMax M2",
+                "MiniMax M3.1 Flash",
+                "MiniMax Music 3.0",
+                "MiniMax M2.5",
+                "MiniMax Hailuo 02",
+                "MiniMax M2.1",
+                "MiniMax M3",
+                "MiniMax H3",
+                "MiniMax Hailuo 2.3",
+                "MiniMax M4",
+                "MiniMax M2.7",
+                "MiniMax H3 Image",
+            },
+            "NVIDIA": {
+                "Nemotron 3.5 Bolt E2B",
+                "Nemotron 3 Nano Omni",
+                "Nemotron 3 Super",
+                "Nemotron 3.5 Transcribe",
+                "Nemotron 3 Ultra",
+                "Nemotron 3.5 Embed 8B",
+                "Nemotron 3.5 Embed 1B",
+                "Nemotron 3.5 Lightning",
+                "Nemotron 3.5 Parse",
+                "Nemotron 3.5 Bolt E4B",
+                "Nemotron 3.5 Rerank 1B",
+                "Nemotron 3.5 Decision",
+                "Nemotron 3.5 Bolt",
+                "Nemotron 3.5 Super VL",
+                "Nemotron 3 Nano",
+                "Nemotron 3.5 Rerank 8B",
+            },
+            "Suno": {"Suno v5", "Suno v6", "Suno v6.1-wild", "Suno v6.1", "Suno v4.5-all", "Suno v5.5", "Suno v6-mini", "Suno v6-wild"},
+            "Thinking Machines Lab": {"Inkling-Small", "Inkling 2 Small", "Inkling 2 Mini", "Inkling"},
+        }
+
+        for company, models in added_vendors.items():
+            assert faker.ai_model_for_company(company) in models
+            assert {name for name, data in MODEL_CORRELATIONS.items() if data["company"] == company} >= models
+
+        published_parameters = {
+            "MiniMax M2": "230B total / 10B active",
+            "MiniMax M3": "428B total / 23B active",
+            "MiniMax M3.1 Flash": "428B total / 23B active",
+            "MiniMax M4": "2.74T total / 66B active",
+            "MiniMax H3": "33B",
+            "MiniMax H3 Image": "33.1B",
+            "Nemotron 3 Nano": "30B total / 3.5B active",
+            "Nemotron 3 Nano Omni": "31B total / 3B active",
+            "Nemotron 3 Super": "120B total / 12B active",
+            "Nemotron 3 Ultra": "550B total / 55B active",
+            "Nemotron 3.5 Lightning": "30B total / 3B active",
+            "Nemotron 3.5 Super VL": "120B total / 12B active",
+            "Nemotron 3.5 Bolt": "74B total / 9B active",
+            "Nemotron 3.5 Bolt E4B": "8B",
+            "Nemotron 3.5 Bolt E2B": "5B",
+            "Nemotron 3.5 Transcribe": "34B total / 4.3B active",
+            "Nemotron 3.5 Decision": "8.49B",
+            "Nemotron 3.5 Embed 8B": "8.38B",
+            "Nemotron 3.5 Embed 1B": "1.55B",
+            "Nemotron 3.5 Rerank 8B": "8.38B",
+            "Nemotron 3.5 Rerank 1B": "1.55B",
+            "Nemotron 3.5 Parse": "631M",
+            "Inkling": "975B total / 41B active",
+            "Inkling-Small": "276B total / 12B active",
+            "Inkling 2 Small": "594B total / 17B active",
+            "Inkling 2 Mini": "26.4B total / 3.4B active",
+        }
+        for name, parameters in published_parameters.items():
+            assert faker.ai_parameters_for_model(name) == parameters
+
     def test_catalog_vocabularies_stay_closed(self, faker):
         """New entries must reuse the established vocabularies.
 

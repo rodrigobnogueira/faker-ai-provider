@@ -2,7 +2,7 @@
 
 Faker provider for generating AI/ML-related fake data with **correlated relationships** between models, companies, architectures, and capabilities.
 
-> **Model Data Updated:** late December 2026 — 384 models from 32 vendors (includes Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra, Gemini Helium, Gemini Nano Banana 3, Lyria 4, Muse Ember 1.1, Hy4.1 flash, FLUX 3.1 Video, Cohere Transcribe 2, Seedance 2.6, and more)
+> **Model Data Updated:** late December 2026 — 438 models from 37 vendors (includes MiniMax M4, Nemotron 3.5 Super VL, Amazon Nova 2 Lite, Suno v6.1, Inkling 2 Small, Claude Opus 5.6, Claude Sonnet 5.6, GPT-6.3 Astra, Gemini Helium, Gemini Nano Banana 3, Lyria 4, Muse Ember 1.1, Hy4.1 flash, FLUX 3.1 Video, Cohere Transcribe 2, Seedance 2.6, and more)
 
 ## Installation
 
